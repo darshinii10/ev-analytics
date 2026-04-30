@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV Adoption & Infrastructure Dashboard</title>
+    <meta name="description" content="Premium investor-pitch ready dashboard for Electric Vehicle adoption and charging infrastructure analysis.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons via CDN for standard UI icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="zap" class="neon-icon"></i>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="nav-item active" title="Overview" id="nav-overview"><i data-lucide="layout-dashboard"></i></a>
+                <a href="#" class="nav-item" title="Analytics" id="nav-analytics"><i data-lucide="bar-chart-2"></i></a>
+                <a href="#" class="nav-item" title="Geo-Maps" id="nav-geomaps"><i data-lucide="map"></i></a>
+                <a href="#" class="nav-item" title="Cost Analysis" id="nav-cost"><i data-lucide="dollar-sign"></i></a>
+            </nav>
+            <div class="settings">
+                <a href="#" class="nav-item" title="Settings"><i data-lucide="settings"></i></a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Top Navigation / Header -->
+            <header class="top-header glass-panel">
+                <div class="header-title">
+                    <h1>EV Adoption & Infrastructure</h1>
+                    <span class="badge" id="view-title-badge">Overview</span>
+                </div>
+                <div class="header-filters">
+                    <select id="yearFilter" class="filter-dropdown">
+                        <option value="2026">2026 (YTD)</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                    </select>
+                    <select id="regionFilter" class="filter-dropdown">
+                        <option value="All India">All India</option>
+                        <option value="Rajasthan">Rajasthan</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Gujarat">Gujarat</option>
+                        <option value="West Bengal">West Bengal</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Delhi">Delhi</option>
+                    </select>
+                    <select id="vehicleFilter" class="filter-dropdown">
+                        <option value="All">All Vehicles</option>
+                        <option value="2 Wheeler">2 Wheeler</option>
+                        <option value="4 Wheeler">4 Wheeler</option>
+                    </select>
+                    <div class="profile-icon"><i data-lucide="user"></i></div>
+                </div>
+            </header>
+
+            <!-- Dashboard Grid Container -->
+            <div class="dashboard-grid">
+                
+                <!-- VIEW 1: OVERVIEW -->
+                <div id="view-overview" class="view-section active-view">
+                    <!-- KPIs Section -->
+                    <section class="kpi-group">
+                        <div class="kpi-card glass-panel highlight-cyan">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Total EVs Sold</span>
+                                <i data-lucide="car" class="icon-cyan"></i>
+                            </div>
+                            <div class="kpi-value" id="kpi-ev-sold">...</div>
+                            <div class="kpi-trend positive"><i data-lucide="trending-up"></i> In Millions</div>
+                        </div>
+                        <div class="kpi-card glass-panel highlight-green">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Charging Stations</span>
+                                <i data-lucide="battery-charging" class="icon-green"></i>
+                            </div>
+                            <div class="kpi-value" id="kpi-stations">...</div>
+                            <div class="kpi-trend positive"><i data-lucide="trending-up"></i> Installed</div>
+                        </div>
+                        <div class="kpi-card glass-panel highlight-purple">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Adoption Rate</span>
+                                <i data-lucide="activity" class="icon-purple"></i>
+                            </div>
+                            <div class="kpi-value" id="kpi-adoption-rate">...</div>
+                            <div class="kpi-trend positive"><i data-lucide="trending-up"></i> Growth</div>
+                        </div>
+                        <div class="kpi-card glass-panel highlight-orange">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Avg Cost Savings</span>
+                                <i data-lucide="piggy-bank" class="icon-orange"></i>
+                            </div>
+                            <div class="kpi-value" id="kpi-avg-savings">...</div>
+                            <div class="kpi-trend neutral"><i data-lucide="minus"></i> Per Year</div>
+                        </div>
+                    </section>
+                    
+                    <section class="main-charts-group">
+                        <div class="chart-card glass-panel span-2">
+                            <div class="card-header">
+                                <h2>EV Sales Growth vs Stations</h2>
+                                <button class="icon-btn"><i data-lucide="download"></i></button>
+                            </div>
+                            <div class="chart-container" style="height: 350px;">
+                                <canvas id="salesGrowthChart"></canvas>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- VIEW 2: ANALYTICS -->
+                <div id="view-analytics" class="view-section">
+                    <section class="main-charts-group">
+                        <div class="chart-card glass-panel span-2">
+                            <div class="card-header">
+                                <h2>Stations vs Adoption Correlation</h2>
+                            </div>
+                            <p style="color:var(--text-secondary); margin-bottom:20px; font-size:13px;">Analyzing the relationship between EV infrastructure availability (Stations / 100k) and adoption rates.</p>
+                            <div class="chart-container" style="height: 480px;">
+                                <canvas id="correlationChart"></canvas>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- VIEW 3: GEO-MAPS -->
+                <div id="view-geomaps" class="view-section">
+                    <section class="main-charts-group">
+                        <div class="chart-card glass-panel span-2">
+                            <div class="card-header">
+                                <h2>Regional Adoption Distribution</h2>
+                            </div>
+                            <p style="color:var(--text-secondary); margin-bottom:20px; font-size:13px;">Comparing the EV market penetration across different regions in India.</p>
+                            <div class="chart-container" style="height: 480px;">
+                                <canvas id="regionalAdoptionChart"></canvas>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- VIEW 4: COST ANALYSIS -->
+                <div id="view-cost" class="view-section">
+                    <section class="main-charts-group">
+                        <div class="chart-card glass-panel span-2">
+                            <div class="card-header">
+                                <h2>Lifecycle Cost Breakdown: EV vs ICE</h2>
+                            </div>
+                            <p style="color:var(--text-secondary); margin-bottom:20px; font-size:13px;">Cumulative 5-year total cost of ownership analysis including initial purchase, energy, and maintenance.</p>
+                            <div class="chart-container" style="height: 450px;">
+                                <canvas id="costComparisonChart"></canvas>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Right Panel: Future Relevance -->
+        <aside class="right-panel glass-panel">
+            <h2>Future Projections</h2>
+            
+            <div class="projection-card">
+                <h3>India Market Share target (ML Predicted)</h3>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="prediction-bar" style="width: 0%; transition: width 1s ease-in-out;"></div>
+                </div>
+                <div class="target-labels">
+                    <span>Current: <span id="current-adoption-lbl">...</span></span>
+                    <span class="text-neon" id="prediction2030">2030 Target: ...</span>
+                </div>
+            </div>
+
+            <div class="impact-stats">
+                <div class="stat-row">
+                    <div class="stat-icon"><i data-lucide="leaf"></i></div>
+                    <div class="stat-info">
+                        <h4>CO2 Offset</h4>
+                        <p>25M Tons/yr</p>
+                    </div>
+                </div>
+                <div class="stat-row">
+                    <div class="stat-icon"><i data-lucide="award"></i></div>
+                    <div class="stat-info">
+                        <h4>Govt Subsidies</h4>
+                        <p>₹10,900Cr</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert-box">
+                <i data-lucide="zap" class="alert-icon"></i>
+                <div class="alert-content">
+                    <h4>Grid Readiness</h4>
+                    <p>Upgrade required in top Tier-1 cities (Delhi, Bengaluru, Mumbai) to support target charging loads.</p>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Initialize Icons and Charts -->
+    <script src="script.js"></script>
+</body>
+</html>
